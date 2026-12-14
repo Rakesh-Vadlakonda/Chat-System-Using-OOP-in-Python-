@@ -1,4 +1,19 @@
+"""
+Mini Project - OOP Chat System
+Let's create a Chat System using OOPs concepts. We have to create classes:
+1.User
+2.Message
+3.ChatRoom
 
+And we have to implement functions:
+   1.sending messages
+   2.viewing chat history
+   3.user joining and leaving the chatroom
+"""
+
+#----------------------
+# User Class
+#----------------------
 class User:
     def __init__(self, username):
         self.username = username
@@ -26,7 +41,9 @@ class User:
         else:
             self.chatroom.broadcast(self, content)
             
-                
+#----------------------------
+# Message Class
+#----------------------------            
 class Message:
     Message_counter = 1 # Simple Counter
     
@@ -38,8 +55,14 @@ class Message:
         
     def __str__(self):
         return f"({self.id}) {self.sender.username}: {self.content}"
+
+
+
+
     
-    
+#-----------------------------
+#ChatRoom Class
+#-----------------------------   
 class ChatRoom:
     def __init__(self, name):
         self.name = name
@@ -62,6 +85,10 @@ class ChatRoom:
         for msg in self.messages:
             print(msg)
         print()
+
+
+
+
     
 # ---------------------------------
 # Example Usage
